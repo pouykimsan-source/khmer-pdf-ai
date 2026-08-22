@@ -1,1 +1,17 @@
-{"name":"Khmer PDF AI v3","short_name":"Khmer PDF AI","start_url":"./","display":"standalone","background_color":"#f5f7fb","theme_color":"#153e75","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml"}]}
+{
+  "name": "Khmer PDF AI v4",
+  "short_name": "Khmer PDF AI",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#123f7a",
+  "description": "Smart Khmer PDF OCR, Word export, and Khmer neural voice",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

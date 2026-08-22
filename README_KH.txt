@@ -1,19 +1,49 @@
-Khmer PDF AI v3
+KHMER PDF AI VERSION 4 — BEST MODE
 
-អ្វីដែលបានកែលម្អ
-- Khmer Unicode extraction ថ្មី ដើម្បីកាត់បន្ថយការបាត់ស្រៈ និងអក្សររត់រប៉ាត់។
-- OCR High/Very High/Ultra ជាមួយ grayscale/contrast preprocessing។
-- Word 2 របៀប៖
-  1) Original-Look Word: រក្សារូបរាងដើមបំផុត (ទំព័រជារូបភាព; អក្សរមិន editable)
-  2) Editable Word: អក្សរអាចកែបាន (layout best-effort)
-- Khmer Neural voice: km-KH-SreymomNeural (ស្រី), km-KH-PisethNeural (ប្រុស) តាម Azure Speech។
-- Google Cloud Vision គាំទ្រ Khmer OCR (km) សម្រាប់ការកែលម្អបន្ថែមនៅ version backend។
+Version 4 was redesigned for Khmer PDFs whose visible text is correct but whose embedded text layer is broken.
 
-សូម Replace file ទាំងនេះក្នុង GitHub repository:
-index.html
-app.js
-manifest.webmanifest
-sw.js
-icon.svg
+WHY THE OLD VERSION FAILED
+- Some PDFs contain mixed embedded fonts/encodings.
+- Khmer vowels, coeng and combining marks can be stored as separate positioned glyphs.
+- A PDF can look perfect visually while copy/paste or PDF.js extraction is wrong.
+- Exporting that broken text to Word cannot fix it.
 
-ចំណាំ៖ Scan PDF មិនអាចធានា OCR 100% ព្រោះអាស្រ័យលើ resolution, blur, skew និង font។ Original-Look Word គឺវិធីដែលរក្សារូបរាងដើមបានជិត 100% បំផុត។
+WHAT V4 DOES
+1) Auto Best analyzes the text layer.
+2) If the text layer has broken Khmer marks/spaces, it automatically switches to OCR.
+3) Local OCR renders each page at 300 DPI and recognizes khm+eng.
+4) Khmer Repair joins detached dependent vowels, signs and coeng sequences.
+5) Optional Google Vision DOCUMENT_TEXT_DETECTION is included for difficult scans/PDFs.
+6) Editable Word keeps clean text and page breaks.
+7) Original-Look Word preserves the page visually (not editable).
+8) Browser speech + optional Azure Khmer Neural Voice.
+
+RECOMMENDED SETTINGS FOR THE 68-PAGE TEST PDF
+- Engine: Auto Best
+- OCR DPI: 300
+- Layout: Auto Page
+- Cleanup: Gentle grayscale + contrast
+- If local OCR still makes mistakes in stylized headings, use Google Vision OCR.
+
+GOOGLE VISION
+- Create a Google Cloud project.
+- Enable Cloud Vision API.
+- Create an API key and restrict it to your GitHub Pages domain if possible.
+- Enter the key in the app and select Google Vision OCR.
+- The key is only stored in sessionStorage by the app.
+
+SECURITY
+- Do not put API keys into GitHub source code.
+- For a public/production app, the best architecture is a backend/serverless proxy with secrets stored as environment variables.
+
+UPLOAD THESE FILES TO GITHUB
+- index.html
+- app.js
+- manifest.webmanifest
+- sw.js
+- icon.svg
+- README_KH.txt
+
+AFTER UPLOAD
+GitHub Pages may show the old PWA because of cache.
+Open the site, refresh twice, or Chrome > Site settings > Clear & reset, then reopen it.
