@@ -1,28 +1,19 @@
-KHMER PDF AI — VERSION 2
+Khmer PDF AI v3
 
-មុខងារ
-- PDF Text Extraction
-- Khmer OCR សម្រាប់ Scan PDF
-- Preview PDF
-- សង្ខេបអត្ថបទ
-- អានសម្លេងខ្មែរពី voice ដែលមានក្នុងឧបករណ៍
-- Export Word (.docx), TXT, HTML
-- Optional Azure Khmer Neural Voice → MP3
-  Female: km-KH-SreymomNeural
-  Male: km-KH-PisethNeural
-- PWA: Add to Home Screen
+អ្វីដែលបានកែលម្អ
+- Khmer Unicode extraction ថ្មី ដើម្បីកាត់បន្ថយការបាត់ស្រៈ និងអក្សររត់រប៉ាត់។
+- OCR High/Very High/Ultra ជាមួយ grayscale/contrast preprocessing។
+- Word 2 របៀប៖
+  1) Original-Look Word: រក្សារូបរាងដើមបំផុត (ទំព័រជារូបភាព; អក្សរមិន editable)
+  2) Editable Word: អក្សរអាចកែបាន (layout best-effort)
+- Khmer Neural voice: km-KH-SreymomNeural (ស្រី), km-KH-PisethNeural (ប្រុស) តាម Azure Speech។
+- Google Cloud Vision គាំទ្រ Khmer OCR (km) សម្រាប់ការកែលម្អបន្ថែមនៅ version backend។
 
-របៀបប្រើលើទូរស័ព្ទ
-1. Upload folder នេះទៅ hosting ដែលមាន HTTPS ដូចជា GitHub Pages, Netlify, Cloudflare Pages ឬ Firebase Hosting។
-2. បើក link ក្នុង Chrome/Safari។
-3. Android: Menu > Add to Home screen / Install app។
-4. iPhone: Safari > Share > Add to Home Screen។
+សូម Replace file ទាំងនេះក្នុង GitHub repository:
+index.html
+app.js
+manifest.webmanifest
+sw.js
+icon.svg
 
-ចំណាំសម្លេង MP3
-- Browser voice អានបាន ប៉ុន្តែមិនអាច Save MP3 ជាទូទៅ។
-- Azure Neural MP3 ត្រូវការ Azure Speech Key និង Region។
-- សម្រាប់ public app គួរដាក់ Key នៅ backend មិនគួរបង្ហាញ key នៅ frontend។
-
-ចំណាំ Layout
-- PDF មាន Text ស្រាប់: ទាញអត្ថបទបានល្អ។
-- Scan PDF: OCR អាចមានពាក្យខុស និងមិនអាចធានា table/font/layout 100% ដូចដើម។
+ចំណាំ៖ Scan PDF មិនអាចធានា OCR 100% ព្រោះអាស្រ័យលើ resolution, blur, skew និង font។ Original-Look Word គឺវិធីដែលរក្សារូបរាងដើមបានជិត 100% បំផុត។
